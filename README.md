@@ -2,6 +2,9 @@
 
 A high-performance Angular demo showcasing custom virtual scrolling, reactive state management, and smooth UX for large datasets.
 
+<img width="900" height="492" alt="preview" src="https://github.com/user-attachments/assets/041142af-3847-45e3-b652-e09be763d769" />
+
+
 ---
 
 ##  🚀 Features
