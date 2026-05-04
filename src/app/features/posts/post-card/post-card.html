@@ -1,0 +1,13 @@
+<button
+  type="button"
+  class="card"
+  [attr.data-post-index]="index()"
+  (click)="openPost.emit()"
+  (keydown.arrowDown)="moveFocus.emit({ index: index(), direction: 1 }); $event.preventDefault()"
+  (keydown.arrowUp)="moveFocus.emit({ index: index(), direction: -1 }); $event.preventDefault()"
+>
+  <div class="title">{{ post().title }}</div>
+  <div class="meta">User #{{ post().userId }}</div>
+  <div class="body">{{ post().body }}</div>
+  <div class="date">{{ post().createdAt | date:'medium' }}</div>
+</button>

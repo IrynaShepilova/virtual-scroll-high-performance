@@ -1,0 +1,52 @@
+<div class="panel">
+  <div class="panel-header column">
+    <div class="top-row">
+      <h2>Posts</h2>
+      <span class="count">
+      Showing {{ posts().length }} of {{ store.posts.length }}
+    </span>    </div>
+
+    <div class="controls">
+      <input
+        type="text"
+        placeholder="Search posts..."
+        [value]="searchValue"
+        (input)="onSearchInput($any($event.target).value)"
+      />
+
+      <select
+        [value]="sort()"
+        (change)="setSort($any($event.target).value)"
+      >
+        <option value="recent">Recent</option>
+        <option value="title">Title</option>
+      </select>
+
+      <button
+        type="button"
+        class="reset-button"
+        [disabled]="!hasActiveFilters()"
+        (click)="resetFilters()"
+      >
+        Reset filters
+      </button>
+    </div>
+  </div>
+
+  <div class="list">
+    <app-virtual-scroller
+      [items]="posts()"
+      [itemHeight]="240"
+      [overscan]="4"
+    >
+      <ng-template let-post let-index="index">
+        <app-post-card
+          [post]="post"
+          [index]="index"
+          (openPost)="openPostDialog(post)"
+          (moveFocus)="moveFocus($event)"
+        />
+      </ng-template>
+    </app-virtual-scroller>
+  </div>
+</div>

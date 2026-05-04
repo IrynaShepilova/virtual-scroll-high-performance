@@ -1,0 +1,25 @@
+<div class="viewport" #viewport (scroll)="onScroll($event)">
+  <div class="spacer" [style.height.px]="totalHeight()">
+    @for (entry of visibleItems(); track entry.index) {
+      <div
+        class="item"
+        [style.transform]="'translateY(' + entry.top + 'px)'"
+      >
+        <div
+          class="item-inner"
+          appMeasureItem
+          [itemIndex]="entry.index"
+          (heightChange)="onItemHeightChange($event)"
+        >
+          <ng-container
+            [ngTemplateOutlet]="itemTemplate()"
+            [ngTemplateOutletContext]="{
+              $implicit: entry.item,
+              index: entry.index
+            }"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</div>

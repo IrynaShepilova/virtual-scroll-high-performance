@@ -1,0 +1,54 @@
+<div class="dialog-header">
+  <h2 class="dialog-title">
+    {{ post.title }}
+  </h2>
+
+  <button
+    class="close-icon"
+    mat-icon-button
+    mat-dialog-close
+    aria-label="Close dialog"
+  >
+    ✕
+  </button>
+</div>
+
+<mat-dialog-content class="dialog-content">
+  <section class="post-section">
+    <div class="post-meta">
+      <span>User #{{ post.userId }}</span>
+      <span>{{ post.createdAt | date:'medium' }}</span>
+    </div>
+
+    <p class="post-body">
+      {{ post.body }}
+    </p>
+  </section>
+
+  <section class="comments-section">
+    <h3>Comments ({{ comments.length }})</h3>
+
+    <div class="comments-list">
+      @for (comment of comments; track comment.id) {
+        <article class="comment-card">
+          <div class="comment-header">
+            <strong>{{ comment.author }}</strong>
+            <span>{{ comment.createdAt | date:'mediumDate' }}</span>
+          </div>
+
+          <p>{{ comment.body }}</p>
+        </article>
+      }
+    </div>
+  </section>
+</mat-dialog-content>
+
+<mat-dialog-actions class="dialog-actions">
+  <button
+    mat-button
+    mat-dialog-close
+    class="close-button"
+  >
+    Close
+  </button>
+</mat-dialog-actions>

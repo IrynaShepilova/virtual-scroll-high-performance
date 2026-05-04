@@ -1,0 +1,14 @@
+<button
+  type="button"
+  class="card"
+  [class.selected]="selected()"
+  [attr.data-user-index]="index()"
+  (click)="selectUser.emit()"
+  (keydown.arrowDown)="moveFocus.emit({ index: index(), direction: 1 }); $event.preventDefault()"
+  (keydown.arrowUp)="moveFocus.emit({ index: index(), direction: -1 }); $event.preventDefault()"
+>
+  <div class="name">{{ user().name }}</div>
+  <div class="email">{{ user().email }}</div>
+  <div class="bio">{{ user().bio }}</div>
+  <div class="date">{{ user().createdAt | date:'mediumDate' }}</div>
+</button>

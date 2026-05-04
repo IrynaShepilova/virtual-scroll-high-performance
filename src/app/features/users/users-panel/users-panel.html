@@ -1,0 +1,20 @@
+<div class="panel">
+  <div class="panel-header">
+    <h2>Users</h2>
+    <span class="count">{{ selectedUsers().size || users.length }}</span>
+  </div>
+
+  <div class="list">
+    <app-virtual-scroller [items]="users" [itemHeight]="220" [overscan]="4">
+      <ng-template let-user let-index="index">
+        <app-user-card
+          [user]="user"
+          [index]="index"
+          [selected]="isSelected(user.id)"
+          (selectUser)="toggleUser(user.id)"
+          (moveFocus)="moveFocus($event)"
+        />
+      </ng-template>
+    </app-virtual-scroller>
+  </div>
+</div>
