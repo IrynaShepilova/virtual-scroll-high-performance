@@ -87,6 +87,17 @@ This allows smooth scrolling even with large datasets (10,000+ items).
 - No large DOM or layout thrashing observed
 
 ---
+## 🧪 E2E Tests
+
+The project includes Cypress end-to-end tests covering:
+
+- Application bootstrap
+- Post search
+- User filtering
+- Multi-select filtering
+- Post dialog interactions
+- URL state restoration
+---
 
 ##  ▶️ How to run locally
 

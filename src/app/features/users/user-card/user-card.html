@@ -3,9 +3,11 @@
   class="card"
   [class.selected]="selected()"
   [attr.data-user-index]="index()"
+  [attr.data-user-id]="user().id"
   (click)="selectUser.emit()"
   (keydown.arrowDown)="moveFocus.emit({ index: index(), direction: 1 }); $event.preventDefault()"
   (keydown.arrowUp)="moveFocus.emit({ index: index(), direction: -1 }); $event.preventDefault()"
+  data-cy="user-card-button"
 >
   <div class="name">{{ user().name }}</div>
   <div class="email">{{ user().email }}</div>

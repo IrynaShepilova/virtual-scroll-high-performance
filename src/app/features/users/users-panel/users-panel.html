@@ -1,7 +1,7 @@
 <div class="panel">
   <div class="panel-header">
     <h2>Users</h2>
-    <span class="count">{{ selectedUsers().size || users.length }}</span>
+    <span class="count" data-cy="users-count">{{ selectedUsers().size || users.length }}</span>
   </div>
 
   <div class="list">
@@ -13,6 +13,8 @@
           [selected]="isSelected(user.id)"
           (selectUser)="toggleUser(user.id)"
           (moveFocus)="moveFocus($event)"
+          [attr.data-cy]="'user-card'"
+          [attr.data-user-id]="user.id"
         />
       </ng-template>
     </app-virtual-scroller>

@@ -1,5 +1,5 @@
-<div class="dialog-header">
-  <h2 class="dialog-title">
+<div class="dialog-header" data-cy="post-dialog">
+  <h2 class="dialog-title" data-cy="post-dialog-title">
     {{ post.title }}
   </h2>
 
@@ -8,6 +8,7 @@
     mat-icon-button
     mat-dialog-close
     aria-label="Close dialog"
+    data-cy="post-dialog-close-icon"
   >
     ✕
   </button>
@@ -30,7 +31,7 @@
 
     <div class="comments-list">
       @for (comment of comments; track comment.id) {
-        <article class="comment-card">
+        <article class="comment-card" data-cy="post-comment">
           <div class="comment-header">
             <strong>{{ comment.author }}</strong>
             <span>{{ comment.createdAt | date:'mediumDate' }}</span>
@@ -48,6 +49,7 @@
     mat-button
     mat-dialog-close
     class="close-button"
+    data-cy="post-dialog-close"
   >
     Close
   </button>

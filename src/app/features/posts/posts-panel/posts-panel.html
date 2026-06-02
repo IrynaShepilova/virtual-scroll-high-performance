@@ -2,19 +2,21 @@
   <div class="panel-header column">
     <div class="top-row">
       <h2>Posts</h2>
-      <span class="count">
+      <span class="count" data-cy="posts-count" >
       Showing {{ posts().length }} of {{ store.posts.length }}
     </span>    </div>
 
     <div class="controls">
       <input
         type="text"
+        data-cy="post-search"
         placeholder="Search posts..."
         [value]="searchValue"
         (input)="onSearchInput($any($event.target).value)"
       />
 
       <select
+        data-cy="post-sort"
         [value]="sort()"
         (change)="setSort($any($event.target).value)"
       >
@@ -25,6 +27,7 @@
       <button
         type="button"
         class="reset-button"
+        data-cy="reset-filters"
         [disabled]="!hasActiveFilters()"
         (click)="resetFilters()"
       >

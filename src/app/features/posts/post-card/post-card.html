@@ -2,9 +2,11 @@
   type="button"
   class="card"
   [attr.data-post-index]="index()"
+  [attr.data-user-id]="post().userId"
   (click)="openPost.emit()"
   (keydown.arrowDown)="moveFocus.emit({ index: index(), direction: 1 }); $event.preventDefault()"
   (keydown.arrowUp)="moveFocus.emit({ index: index(), direction: -1 }); $event.preventDefault()"
+  data-cy="post-card-button"
 >
   <div class="title">{{ post().title }}</div>
   <div class="meta">User #{{ post().userId }}</div>
